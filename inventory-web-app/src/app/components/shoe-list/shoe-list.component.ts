@@ -3,6 +3,7 @@ import { Shoe } from 'src/app/models/shoe.model';
 import { ShoeApiService } from 'src/app/services/shoe-api.service';
 
 @Component({
+  standalone: false,
   selector: 'app-shoe-list',
   templateUrl: './shoe-list.component.html',
   styleUrls: ['./shoe-list.component.css']

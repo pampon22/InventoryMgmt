@@ -4,6 +4,7 @@ import { Shoe } from 'src/app/models/shoe.model';
 import { ShoeApiService } from 'src/app/services/shoe-api.service';
 
 @Component({
+  standalone: false,
   selector: 'app-shoe-details',
   templateUrl: './shoe-details.component.html',
   styleUrls: ['./shoe-details.component.css']
