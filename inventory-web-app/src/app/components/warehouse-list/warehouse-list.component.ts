@@ -3,6 +3,7 @@ import { Warehouse } from 'src/app/models/warehouse.model';
 import { WarehouseApiService } from 'src/app/services/warehouse-api.service';
 
 @Component({
+  standalone: false,
   selector: 'app-warehouse-list',
   templateUrl: './warehouse-list.component.html',
   styleUrls: ['./warehouse-list.component.css']

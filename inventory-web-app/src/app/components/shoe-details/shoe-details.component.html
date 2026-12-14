@@ -1,5 +1,7 @@
-<div *ngIf="viewMode; else editMode">
-    <div *ngIf="currentShoe.id">
+@if (viewMode) {
+<div>
+    @if (currentShoe?.id) {
+    <div>
         <h3>Shoe</h3>
         <div>
             <label><strong>Shoe Id:</strong></label> 
@@ -31,15 +33,18 @@
         <!-- <button type="button" class="btn btn-danger" (click)="deleteShoe()">Delete</button> -->
 
     </div>
+    }
 
-    <div *ngIf="!currentShoe">
+    @if (!currentShoe) {
+    <div>
         <br>
         <p> Please select a shoe for more details </p>
     </div>
+    }
 </div>
-
-<ng-template #editMode>
-    <div *ngIf="currentShoe.id" class="edit-form">
+} @else {
+    @if (currentShoe?.id) {
+    <div class="edit-form">
         <h3>Shoe</h3>
         <form>
             <div class="form-group">
@@ -66,8 +71,11 @@
         <button type="submit" class="btn btn-primary" (click)="updateShoe()">Submit</button>
         <button class="btn btn-danger mr-2" (click)="deleteShoe()">Delete</button>
     </div>
-    <div *ngIf="!currentShoe">
+    }
+    @if (!currentShoe) {
+    <div>
         <br>
         <p> Please select a shoe for more details </p>
     </div>
-</ng-template>
+    }
+}
